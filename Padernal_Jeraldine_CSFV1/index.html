@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <meta name="description" content="A personal portfolio website powered by a JSON data file.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C4DFF'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23D9CCFF'/%3E%3C/svg%3E">
+  <script>
+    /* Dark is the default theme. Apply a saved choice before first paint to avoid a flash. */
+    try {
+      var t = localStorage.getItem('portfolio-theme');
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header" hidden>
+    <div class="container header-inner">
+      <a class="brand" href="#home" id="brand"></a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list" id="nav-list"></ul>
+      </nav>
+      <div class="header-actions">
+        <button class="header-btn" id="theme-toggle" type="button">Light mode</button>
+        <button class="header-btn menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="status" id="app-status" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p class="status-text">Loading portfolio...</p>
+  </div>
+
+  <noscript>
+    <p class="noscript-message">This portfolio loads its content with JavaScript. Please enable JavaScript to view it.</p>
+  </noscript>
+
+  <main id="main-content" tabindex="-1" hidden>
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div class="hero-name-block">
+          <p class="hero-greeting" id="hero-greeting"></p>
+          <h1 class="hero-name" id="hero-name"></h1>
+        </div>
+        <figure class="hero-portrait" id="hero-portrait"></figure>
+        <div class="hero-role-block">
+          <p class="hero-role-label" id="hero-role-label"></p>
+          <p class="hero-roles" id="hero-title"></p>
+          <p class="hero-school" id="hero-school"></p>
+          <p class="hero-tagline" id="hero-tagline"></p>
+        </div>
+        <ul class="social-links" id="hero-social" aria-label="Social links"></ul>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="about-heading" data-title="about"></h2>
+        </header>
+        <div class="about-grid" id="about-content"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="skills-heading" data-title="skills"></h2>
+        </header>
+        <ul class="skills-list" id="skills-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="projects-heading" data-title="projects"></h2>
+        </header>
+        <div class="toolbar">
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
+          <div class="search-box">
+            <label class="sr-only" for="project-search">Search projects</label>
+            <input class="search-input" id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+          </div>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="empty-message" id="projects-empty" hidden>
+          <p>No projects match your search. Try a different word or show all projects.</p>
+          <button class="btn btn-secondary btn-small" id="reset-filters" type="button">Show all projects</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="education-heading" data-title="education"></h2>
+        </header>
+        <ol class="edu-list" id="education-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="contact-heading" data-title="contact"></h2>
+        </header>
+        <div class="contact-box" id="contact-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer" hidden>
+    <div class="container footer-inner" id="footer-inner"></div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>&uarr;</button>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
